@@ -65,19 +65,8 @@ h1 img { width: min(94%, 33vw, 30rem); height: auto; margin-left: -.1em; }
 }
 .badge { display: inline-block; flex: none; }
 .badge img { width: auto; height: clamp(3.35rem, 4.15vw, 3.95rem); }
-.hero-figure { display: grid; position: relative; justify-self: center; width: min(49vw, 78svh, 45rem); }
-.hero-figure img { grid-area: 1 / 1; width: 100%; height: auto; pointer-events: none; }
-.hero-figure .rear { filter: drop-shadow(0 1.7rem 2rem #0007); }
-.hero-figure .front { filter: drop-shadow(0 .95rem 1rem #0006); }
-@keyframes float-phone {
-  0%, 100% { transform: translate3d(0, .84%, 0); }
-  50% { transform: translate3d(0, -.84%, 0); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-figure .front { animation: float-phone 6.8s ease-in-out -1.05s infinite; }
-  .hero-figure .rear { animation: float-phone 7.9s ease-in-out -4.85s infinite; }
-  .hero-figure.away img { animation-play-state: paused; }
-}
+.hero-figure { position: relative; justify-self: center; width: min(49vw, 78svh, 45rem); }
+.hero-figure img { width: 100%; height: auto; filter: drop-shadow(0 1.7rem 2rem #0008); }
 
 /* Display geometry follows the native 1206 × 2622 capture and its graphite surround. */
 .device { position: relative; isolation: isolate; aspect-ratio: 1314 / 2706; background: url("assets/frame.svg") center / 100% 100% no-repeat; }
