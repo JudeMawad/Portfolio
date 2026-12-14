@@ -184,6 +184,12 @@ function measure() {
 // Prepare the screenshots before the first card arrives. The hero is the
 // only high-priority image on first paint.
 if (window.IntersectionObserver) {
+  const pair = document.querySelector(".hero-figure");
+  const floatVisibility = new IntersectionObserver(([entry]) => {
+    pair.classList.toggle("away", !entry.isIntersecting);
+  });
+  floatVisibility.observe(pair);
+
   const preload = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     preload.disconnect();
