@@ -1,0 +1,61 @@
+/* Only the reading layout is specific to these pages. Type, spacing and the
+   portfolio navigation come from the product stylesheet. */
+html { scroll-padding-top: 2rem; }
+body { display: flex; flex-direction: column; min-height: 100svh; overflow-wrap: anywhere; }
+main { flex: 1; }
+.bar { border-bottom: 1px solid var(--rule); }
+.home-link { display: inline-flex; min-height: 44px; align-items: center; }
+.home-link img { width: 6rem; height: auto; }
+.reading { width: min(100% - var(--gutter) * 2, 66rem); margin: clamp(3rem, 6vw, 6rem) auto; }
+h1 { font-size: clamp(2.85rem, 6vw, 5.2rem); line-height: 1.04; letter-spacing: -.055em; }
+.revision { margin-top: 1rem; color: var(--soft); font-size: .99rem; }
+.overview { margin-top: 1.65rem; max-width: 57ch; font-size: clamp(1.16rem, 1.86vw, 1.52rem); line-height: 1.45; color: #e0dfdd; letter-spacing: -.022em; }
+.columns { margin-top: clamp(2.5rem, 5vw, 5rem); display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); gap: clamp(2.5rem, 7vw, 6rem); align-items: start; }
+aside { position: sticky; top: 2rem; max-height: calc(100svh - 4rem); overflow: auto; margin: -.5rem; padding: .5rem; }
+aside > p, .shortcuts summary { font-weight: 550; font-size: 1.13rem; letter-spacing: -.024em; }
+.contents { display: grid; gap: .25rem; margin-top: .9rem; }
+.contents a { color: var(--soft); font-size: .98rem; line-height: 1.35; min-height: 2.2rem; font-weight: 440; }
+.shortcuts { display: none; }
+.reading section { margin: 0 0 2.4rem; border-bottom: 1px solid var(--rule); padding: 0 0 2.45rem; }
+.reading section:last-of-type { margin-bottom: 0; border: 0; padding-bottom: 0; }
+h2 { font-size: clamp(1.6rem, 2.5vw, 2.12rem); letter-spacing: -.037em; line-height: 1.2; margin-bottom: 1.05rem; text-wrap: balance; }
+h3 { font-weight: 570; font-size: 1.2rem; letter-spacing: -.018em; margin: 1.7rem 0 .45rem; }
+.reading section p, .reading li, address {
+  color: #d0cfcd; font-size: clamp(1.03rem, 1.34vw, 1.13rem); line-height: 1.63;
+  font-style: normal; letter-spacing: -.008em; text-wrap: pretty;
+}
+.reading section p + p, .reading ul, address + p { margin-top: .95em; }
+.reading ul { padding-left: 1.1em; margin-bottom: 1rem; }
+.reading li { padding-left: .3em; }
+.reading li + li { margin-top: .6em; }
+.reading strong { font-weight: 590; color: var(--white); }
+.reading article a, .overview a, .imprint a { color: var(--white); text-decoration: underline; text-decoration-color: #9c9b99; text-decoration-thickness: 1px; }
+.reading article a:hover, .overview a:hover, .imprint a:hover { text-decoration-color: currentColor; }
+.to-top { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2.5rem; font-weight: 500; }
+.imprint { max-width: 45rem; }
+.imprint h1 { margin-bottom: .75rem; }
+.imprint section { margin-top: 2.75rem; }
+.imprint address, .imprint section p { font-size: 1.21rem; }
+.imprint address a { display: inline-block; line-height: 2; }
+.imprint .name { color: var(--white); font-weight: 560; }
+@media (max-width: 51rem) {
+  .columns { display: block; margin-top: 2rem; }
+  aside { display: none; }
+  .shortcuts { display: block; border-block: 1px solid var(--rule); margin-bottom: 2.25rem; }
+  .shortcuts summary { cursor: pointer; padding: .95rem 0; }
+  .contents { margin: 0 .35rem 1rem; gap: 0; }
+  .contents a { min-height: 44px; }
+  .reading section { margin-bottom: 2rem; padding-bottom: 2rem; }
+  .home-link img { width: 5rem; }
+}
+@media print {
+  :root { --black: white; --white: black; --rule: #ddd; --soft: #333; color-scheme: light; }
+  header, footer.shell, aside, .shortcuts, .to-top, .skip { display: none; }
+  body, .columns { display: block; }
+  .reading { width: auto; margin: 0; }
+  .reading section { padding-bottom: .8rem; margin-bottom: .8rem; }
+  .reading section p, .overview, .reading li, address { font-size: 10.5pt; color: black; line-height: 1.4; }
+  h1 { font-size: 28pt; } h2 { font-size: 16pt; } h3 { font-size: 12pt; }
+  h2, h3 { break-after: avoid; }
+  .reading a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1314" height="2706" viewBox="-54 -42 1314 2706" fill="none">
+  <title>Graphite device frame</title>
+  <defs>
+    <linearGradient id="titanium" x1="0" x2=".01" y1="0" y2="1">
+      <stop stop-color="#6e6f73"/><stop offset=".014" stop-color="#ebe9e6"/>
+      <stop offset=".035" stop-color="#a8a5a0"/><stop offset=".06" stop-color="#414142"/>
+      <stop offset=".11" stop-color="#a7a5a4"/><stop offset=".2" stop-color="#555457"/>
+      <stop offset=".36" stop-color="#b5b4b1"/><stop offset=".6" stop-color="#494949"/>
+      <stop offset=".72" stop-color="#9a9896"/><stop offset=".85" stop-color="#4f4f4f"/>
+      <stop offset=".935" stop-color="#757371"/><stop offset=".959" stop-color="#deddda"/>
+      <stop offset=".99" stop-color="#8d8a88"/><stop offset="1" stop-color="#454445"/>
+    </linearGradient>
+    <linearGradient id="glint">
+      <stop stop-color="#fff" stop-opacity=".04"/><stop offset=".036" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".063" stop-color="#fff" stop-opacity=".88"/><stop offset=".11" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset=".4" stop-color="#fff" stop-opacity=".43"/><stop offset=".72" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset=".91" stop-color="#fff" stop-opacity=".38"/><stop offset=".956" stop-color="#fff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="keys" x2="0" y2="1">
+      <stop stop-color="#333"/><stop offset=".026" stop-color="#fafafa"/><stop offset=".09" stop-color="#898989"/>
+      <stop offset=".75" stop-color="#454543"/><stop offset=".95" stop-color="#73716e"/><stop offset=".98" stop-color="#aaa"/>
+      <stop offset="1" stop-color="#2b2b2b"/>
+    </linearGradient>
+    <path id="shell" d="M211-34H995C1145-34 1240 61 1240 211V2411C1240 2561 1145 2656 995 2656H211C61 2656-34 2561-34 2411V211C-34 61 61-34 211-34Z"/>
+  </defs>
+  <g fill="url(#keys)" stroke="#151515" stroke-width="1.5">
+    <rect x="-52" y="408" width="25" height="101" rx="8"/>
+    <rect x="-52" y="607" width="25" height="188" rx="8"/>
+    <rect x="-52" y="845" width="25" height="188" rx="8"/>
+    <rect x="1233" y="685" width="25" height="304" rx="8"/>
+    <rect x="1231" y="1880" width="25" height="222" rx="8"/>
+  </g>
+  <use href="#shell" fill="#030303" stroke="#262626" stroke-width="16"/>
+  <use href="#shell" stroke="url(#titanium)" stroke-width="13"/>
+  <use href="#shell" stroke="url(#glint)" stroke-width="7"/>
+  <use href="#shell" stroke="#151515" stroke-width="1.8" opacity=".65"/>
+  <path d="M-41 282h14m-14 2055h14M1233 282h14m-14 2055h14M315-41v14m603-14v14M315 2649v14m603-14v14" stroke="#323232" stroke-width="13"/>
+  <path d="M211-26H995C1140-26 1232 66 1232 211V2411C1232 2556 1140 2648 995 2648H211C66 2648-26 2556-26 2411V211C-26 66 66-26 211-26Z" stroke="#252525" stroke-width="1.6"/>
+  <rect x="484" y="-25" width="238" height="4" rx="2" fill="#191919"/>
+</svg>
