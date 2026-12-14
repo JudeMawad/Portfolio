@@ -22,7 +22,7 @@
   <main id="main" class="reading">
     <h1>Privacy policy</h1>
     <p class="revision">Updated <time datetime="2026-12-14">14 December 2026</time></p>
-    <p class="overview">Your diary is stored on your device. Food searches and barcode lookups can go online. In versions with a Food Library switch, sharing new food labels is off by default. <a href="#sharing">Check how your version works</a>.</p>
+    <p class="overview">Your diary is stored on your device. Food searches and barcode lookups can go online. In Ignite 2.0, you choose whether to share each new barcode product. <a href="#sharing">See how sharing works</a>.</p>
     <div class="columns">
       <aside>
         <p>On this page</p>
@@ -77,7 +77,8 @@
           <p>You decide what Ignite can read or write through HealthKit. Some features depend on these permissions.</p>
           <ul>
             <li><strong>Read from Health.</strong> Ignite can import steps, active energy, workouts and body weight to show your activity and progress.</li>
-            <li><strong>Write to Health.</strong> Ignite can save body weight, water, workouts, dietary energy, protein, carbohydrates and total fat. It also requests access to write active energy for workouts.</li>
+            <li><strong>Write to Health.</strong> Ignite can save body weight, water, workouts, dietary energy, protein, carbohydrates and total fat. It requests active energy access so deleting an older Ignite workout can also remove its associated energy entry.</li>
+            <li><strong>Food entries in Health.</strong> Nutrition samples can include the food name, meal, date and time, portion amount and unit (including a custom portion name), and identifiers and versions used to keep entries in sync. This is separate from sharing a label with the food library.</li>
           </ul>
           <p>Ignite does not send HealthKit records to the food services. To change access, open <strong>Health → your profile → Privacy → Apps → Ignite</strong>. Labels may differ by iOS version. Turning off access stops further reading or writing for those categories. Previously copied records remain in each app until removed there.</p>
           <p>Apple manages the Health app and any syncing you turn on. See <a href="https://www.apple.com/legal/privacy/data/en/health-app/">Health App &amp; Privacy</a>.</p>
@@ -86,21 +87,22 @@
           <h2>Food searches and barcode scans</h2>
           <p>Ignite checks for foods on your device first. It can send your search terms or a barcode and your selected food region to the Ignite food library hosted by Supabase. It can also send search terms and language or a barcode to Open Food Facts. Requests can start while you type, even if you’ve turned off contributions.</p>
           <p><strong>The camera reads barcodes on your device.</strong> A scan can send the barcode to the food services. The scanner doesn’t send photos or video. You can revoke camera access in <strong>Settings → Privacy &amp; Security → Camera</strong>.</p>
-          <p>A request can reveal what interests you. The receiving service can see your IP address, the time, the requested address and technical information about the app. A lookup doesn’t include your diary, profile, Health records or the amount you ate.</p>
+          <p>A request can reveal what interests you. The receiving service can see your IP address, time, requested address and technical information about the app. Servers can log this information for security and diagnostics, including an approximate area derived from the IP address. Open Food Facts requests can include search words or a barcode in the web address. Keep personal and health information out of searches. A lookup doesn’t include your diary, profile, Health records or the amount you ate.</p>
           <p>Open Food Facts runs its own product database. Its <a href="https://world.openfoodfacts.org/privacy">privacy notice</a> lists three years for visitor IP addresses and logs. It doesn’t specify which details of searches from Ignite are retained or whether that period applies to these requests.</p>
         </section>
         <section id="sharing">
           <h2>When other people can see a food</h2>
-          <p><strong>Contribute to Food Library is off by default.</strong> In Ignite, go to <strong>Settings → Legal &amp; Privacy → Your Data</strong> to change it. If your version has no switch, see the note on older versions below.</p>
-          <p>While the switch is on, saving a new food you enter by hand can automatically submit its label to the library. You won’t see a prompt for each food. Turning on the switch doesn’t upload existing foods. Scanning a barcode or editing a food doesn’t submit a label.</p>
-          <p>Ignite sends the food name, selected food region, label measurements, calories, protein, carbohydrates and fat. It includes the brand, barcode and serving details if present. Each submission has a random identifier so the service can recognize retries. Your diary, personal portions, Health records and later edits stay out of the submission.</p>
-          <p>Other users can find and reuse published labels. Use a generic product name such as “Oat drink” and leave out personal details. Labels may be published automatically or held for review. If you report a shared food in the app, Ignite sends its record ID and the reason you chose.</p>
+          <p><strong>Ignite 2.0.</strong> Contribute to Food Library starts on when the service is available. This makes <strong>Save &amp; share</strong> available for eligible new products with a barcode. You decide for each product. Only confirming <strong>Agree &amp; share</strong> sends the label to Ignite’s shared library, hosted by Supabase. If you’re offline, the upload waits for a connection.</p>
+          <p>Choose <strong>Save privately</strong> to keep the barcode without sharing the label. You can also remove the barcode or turn off contributions under <strong>Settings → Legal &amp; Privacy → Your Data</strong>. Ordinary saves, foods without a barcode, edits, scans and copies of search results don’t submit a label. Enabling contributions doesn’t upload earlier foods.</p>
+          <p><strong>What you share.</strong> Ignite sends the product name, brand if entered, barcode, label measurements, calories, protein, carbohydrates, fat, serving details and selected food region. A random submission ID lets the service recognize retries. Your diary, amounts eaten, personal portions, Health records and later edits stay out of the submission.</p>
+          <p><strong>Moderation.</strong> When you share, Ignite sends a separate random contributor ID stored in this device’s Keychain. It is specific to Ignite and does not sync to your other devices. The library stores a salted hash of this ID with your submissions so I can identify repeated abuse and block further submissions from that ID. It links your contributions even if you switch networks. It is never shown with a product or sent with searches, scans or reports.</p>
+          <p>Other users can find and reuse published labels. Keep personal information out of every field. Labels can be published automatically after checks or held for review. Reports send the shared food’s record ID and the reason you choose. The service can associate a report with the submission that supplied the label. See the <a href="../TermsOfUse/#library">contribution rules</a>.</p>
           <p><strong>Turning the switch off</strong> stops new contributions and cancels pending uploads, including those waiting for a connection. Turning it off or deleting a food on your device doesn’t remove a submission the service already received. See <a href="#deletion">how to request removal</a>.</p>
           <p><strong>Older versions without a switch.</strong> Saving a custom food or checking a barcode can automatically submit a product already on your phone or retrieved from Open Food Facts. To avoid these requests in those versions, skip product searches, barcode scans and custom food saves.</p>
         </section>
         <section id="support">
           <h2>Purchases, diagnostics and support</h2>
-          <p><strong>Earlier purchases.</strong> Apple handled Premium payments. The app can check purchase status and restore past purchases. Apple provides sales and subscription reports without giving me your full card details. See <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store &amp; Privacy</a>.</p>
+          <p><strong>Earlier purchases.</strong> Apple handled Premium payments. Earlier versions with Premium can check purchase status and restore past purchases. Ignite 2.0 has no paywall or purchase restoration screen. Apple provides sales and subscription reports without giving me your full card details. See <a href="../TermsOfUse/#purchases">earlier subscriptions</a> and <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store &amp; Privacy</a>.</p>
           <p><strong>Diagnostics.</strong> If you choose to share analytics with Apple and developers, Apple may make usage or crash reports available to me to help fix problems. Manage this in <strong>Settings → Privacy &amp; Security → Analytics &amp; Improvements</strong>.</p>
           <p><strong>Email.</strong> I use your address, message, attachments and replies to investigate issues and respond to requests. Zoho Mail handles delivery and storage. Please leave out diary exports, identification documents and health information.</p>
           <p><strong>This website.</strong> GitHub Pages serves the Ignite pages. Your browser sends a page request and connection information. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub logs IP addresses for security</a>. These Ignite pages use local fonts and assets and have no advertising cookies, analytics scripts or tracking pixels. External links lead to services with their own policies.</p>
@@ -109,7 +111,7 @@
           <h2>How long records remain</h2>
           <ul>
             <li><strong>On your device.</strong> Records generally stay until you remove them or delete Ignite. A backup may retain a separate copy depending on your settings.</li>
-            <li><strong>Shared foods.</strong> Submissions, published labels and reports can remain for the life of the library unless removed sooner. Earlier records may remain in an archive. An app update doesn’t erase them.</li>
+            <li><strong>Shared foods.</strong> Submissions, their contributor hashes, published labels and reports can remain for the life of the library unless removed sooner. A block keeps the hash and time of the block until lifted or the library closes. Turning off contributions does not reset the device’s Keychain ID. Earlier records may remain in an archive. An app update doesn’t erase them.</li>
             <li><strong>Request limits.</strong> To prevent abuse, the library counts requests using a salted hash of your IP address or network prefix. It clears inactive counters older than a day during later requests, unless a block is still active. Provider backups and security logs follow separate retention schedules.</li>
             <li><strong>Support.</strong> I delete routine messages from my mailbox within 90 days of resolving a request. Where a legal duty requires longer retention, I keep only the necessary records for the required period.</li>
             <li><strong>Purchases and other services.</strong> I keep necessary accounting records for the statutory recordkeeping period. Apple, GitHub and Open Food Facts apply their own retention rules to information they handle independently.</li>
@@ -127,14 +129,15 @@
           <ul>
             <li><strong>Requested features.</strong> For ordinary data necessary to provide the app features or product lookups you request, the basis is performance of the service agreement under Article 6(1)(b). Without the necessary inputs, a calculation or lookup may be unavailable.</li>
             <li><strong>Sensitive information and consent.</strong> Where I process personal data on the basis of consent, Article 6(1)(a) applies. Processing health data on that basis requires explicit consent under Article 9(2)(a). A camera or Health permission does not give permission to publish personal information. The food library is intended for product facts only.</li>
-            <li><strong>Support and security.</strong> I rely on legitimate interests under Article 6(1)(f) to answer questions, diagnose faults, keep services secure and prevent misuse where your rights don’t override those interests. Help necessary to deliver the service may also fall under Article 6(1)(b).</li>
+            <li><strong>Sharing.</strong> If you confirm a contribution, I process the label for publication and reuse under the contribution rules you accept (Article 6(1)(b)). Sharing is optional.</li>
+            <li><strong>Support and security.</strong> I rely on legitimate interests under Article 6(1)(f) to answer questions, diagnose faults, keep services secure, handle reports and use the contributor hash to prevent repeated abuse where your rights don’t override those interests. Help necessary to deliver the service may also fall under Article 6(1)(b).</li>
             <li><strong>Legal duties.</strong> Article 6(1)(c) applies where I must handle rights requests or keep statutory business records.</li>
           </ul>
           <p>You may withdraw consent at any time using the relevant permissions or by contacting me. Withdrawal applies going forward and leaves earlier lawful processing unaffected. It does not erase existing records.</p>
         </section>
         <section id="transfers">
           <h2>Providers and international transfers</h2>
-          <p>Supabase hosts the shared food service and Zoho Mail handles support email on my behalf. Apple, GitHub and Open Food Facts also process information for their own services. I may disclose limited information if required by law.</p>
+          <p>Supabase hosts the shared food service and Zoho Mail handles support email on my behalf. Apple, GitHub and Open Food Facts also process information for their own services. I require third parties receiving user data through Ignite to protect it at least as well as this policy and Apple’s App Review Guidelines require. I may disclose limited information if required by law.</p>
           <p>Some providers operate outside the European Economic Area. Where required, transfers rely on an applicable adequacy decision or safeguards such as the European Commission’s standard contractual clauses.</p>
           <ul>
             <li><a href="https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq">Supabase</a> describes operations in Singapore and the United States under contractual clauses, including for projects hosted in Europe.</li>
