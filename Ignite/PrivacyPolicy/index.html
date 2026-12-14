@@ -22,7 +22,7 @@
   <main id="main" class="reading">
     <h1>Privacy policy</h1>
     <p class="revision">Updated <time datetime="2026-12-14">14 December 2026</time></p>
-    <p class="overview">Your diary is stored on your device. Food searches and product details can leave it automatically. Other people may be able to find a food you save, including its name.</p>
+    <p class="overview">Your diary is stored on your device. Food searches and barcode lookups can go online. In versions with a Food Library switch, sharing new food labels is off by default. <a href="#sharing">Check how your version works</a>.</p>
     <div class="columns">
       <aside>
         <p>On this page</p>
@@ -84,17 +84,19 @@
         </section>
         <section id="search">
           <h2>Food searches and barcode scans</h2>
-          <p>When you search, Ignite can send the words you enter to Open Food Facts and the Ignite food library hosted by Supabase. Requests can start while you type. A match on your phone doesn’t rule out an online check.</p>
+          <p>Ignite checks for foods on your device first. It can send your search terms or a barcode and your selected food region to the Ignite food library hosted by Supabase. It can also send search terms and language or a barcode to Open Food Facts. Requests can start while you type, even if you’ve turned off contributions.</p>
           <p><strong>The camera reads barcodes on your device.</strong> A scan can send the barcode to the food services. The scanner doesn’t send photos or video. You can revoke camera access in <strong>Settings → Privacy &amp; Security → Camera</strong>.</p>
           <p>A request can reveal what interests you. The receiving service can see your IP address, the time, the requested address and technical information about the app. A lookup doesn’t include your diary, profile, Health records or the amount you ate.</p>
           <p>Open Food Facts runs its own product database. Its <a href="https://world.openfoodfacts.org/privacy">privacy notice</a> lists three years for visitor IP addresses and logs. It doesn’t specify which details of searches from Ignite are retained or whether that period applies to these requests.</p>
         </section>
         <section id="sharing">
           <h2>When other people can see a food</h2>
-          <p><strong>Saving a custom food or checking a barcode can upload a product automatically.</strong> Ignite can submit a product already stored on your phone or retrieved from Open Food Facts. The app can do this without a separate sharing prompt.</p>
-          <p>The shared record can contain the food name, barcode, calories, protein, carbohydrates and fat per 100 g, the source and whether a user added it. The library can assign a record number and creation time. Other users can find and reuse shared product details when the service is available.</p>
-          <p>Use a generic name such as “Oat drink”. Don’t include private information. If your copy of Ignite has no sharing switch, the way to avoid these requests is to skip product searches, barcode scans and custom food saves. A request can still leave your phone when a service is unavailable.</p>
-          <p>Deleting a food locally doesn’t request deletion of the shared copy. See <a href="#deletion">removal options</a>.</p>
+          <p><strong>Contribute to Food Library is off by default.</strong> In Ignite, go to <strong>Settings → Legal &amp; Privacy → Your Data</strong> to change it. If your version has no switch, see the note on older versions below.</p>
+          <p>While the switch is on, saving a new food you enter by hand can automatically submit its label to the library. You won’t see a prompt for each food. Turning on the switch doesn’t upload existing foods. Scanning a barcode or editing a food doesn’t submit a label.</p>
+          <p>Ignite sends the food name, selected food region, label measurements, calories, protein, carbohydrates and fat. It includes the brand, barcode and serving details if present. Each submission has a random identifier so the service can recognize retries. Your diary, personal portions, Health records and later edits stay out of the submission.</p>
+          <p>Other users can find and reuse published labels. Use a generic product name such as “Oat drink” and leave out personal details. Labels may be published automatically or held for review. If you report a shared food in the app, Ignite sends its record ID and the reason you chose.</p>
+          <p><strong>Turning the switch off</strong> stops new contributions and cancels pending uploads, including those waiting for a connection. Turning it off or deleting a food on your device doesn’t remove a submission the service already received. See <a href="#deletion">how to request removal</a>.</p>
+          <p><strong>Older versions without a switch.</strong> Saving a custom food or checking a barcode can automatically submit a product already on your phone or retrieved from Open Food Facts. To avoid these requests in those versions, skip product searches, barcode scans and custom food saves.</p>
         </section>
         <section id="support">
           <h2>Purchases, diagnostics and support</h2>
@@ -107,7 +109,8 @@
           <h2>How long records remain</h2>
           <ul>
             <li><strong>On your device.</strong> Records generally stay until you remove them or delete Ignite. A backup may retain a separate copy depending on your settings.</li>
-            <li><strong>Shared foods.</strong> Records can persist for the life of the shared library unless removed sooner. An app update or a new database doesn’t erase earlier copies. I can’t confirm that every old entry has been removed. Backup and security logs follow the provider’s separate retention schedules.</li>
+            <li><strong>Shared foods.</strong> Submissions, published labels and reports can remain for the life of the library unless removed sooner. Earlier records may remain in an archive. An app update doesn’t erase them.</li>
+            <li><strong>Request limits.</strong> To prevent abuse, the library counts requests using a salted hash of your IP address or network prefix. It clears inactive counters older than a day during later requests, unless a block is still active. Provider backups and security logs follow separate retention schedules.</li>
             <li><strong>Support.</strong> I delete routine messages from my mailbox within 90 days of resolving a request. Where a legal duty requires longer retention, I keep only the necessary records for the required period.</li>
             <li><strong>Purchases and other services.</strong> I keep necessary accounting records for the statutory recordkeeping period. Apple, GitHub and Open Food Facts apply their own retention rules to information they handle independently.</li>
           </ul>
